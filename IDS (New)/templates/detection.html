@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Start Detection IDS</title>
+
+<link rel="stylesheet" href="/static/styles.css">
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<h2>Start Detection</h2>
+
+<a href="{{ url_for('dashboard') }}" class="logout-btn">
+Back to Dashboard
+</a>
+
+</div>
+
+
+<div class="container">
+
+<h3 class="form-title">Provide Details Detection</h3>
+
+<form method="POST" class="detection-form">
+
+<div class="form-grid">
+
+<div class="column">
+
+<input type="text" name="land" placeholder="Land" required>
+
+<input type="text" name="protocol_type" placeholder="Protocol Type" required>
+
+<input type="text" name="dst_bytes" placeholder="Dst Bytes" required>
+
+<input type="text" name="flag" placeholder="Flag" required>
+
+<input type="text" name="duration" placeholder="Duration" required>
+
+<button type="submit" class="detect-btn">
+Detect
+</button>
+
+</div>
+
+
+<div class="column">
+
+<input type="text" name="src_bytes" placeholder="Src Bytes" required>
+
+<input type="text" name="wrong_fragment" placeholder="Wrong Fragment" required>
+
+<input type="text" name="urgent" placeholder="Urgent" required>
+
+<input type="text" name="hot" placeholder="Hot" required>
+
+<input type="text" name="logged_in" placeholder="Logged In" required>
+
+</div>
+
+</div>
+
+</form>
+
+
+<!-- Detection Result -->
+{% if result %}
+
+<div class="detection-result">
+
+<h3>Result:</h3>
+
+<p class="result-text">{{ result }}</p>
+
+<a href="{{ url_for('dashboard') }}" class="download-btn">
+Download PDF Report
+</a>
+
+</div>
+
+{% endif %}
+
+</div>
+
+
+<!-- Optional popup alert -->
+{% if result %}
+<script>
+alert("Detection Result: {{ result }}");
+</script>
+{% endif %}
+
+</body>
+</html>
